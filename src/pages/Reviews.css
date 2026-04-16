@@ -1,0 +1,89 @@
+.reviews-body {
+  padding: 16px;
+}
+
+.review-tabs {
+  display: flex;
+  background: var(--bg-raised);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  margin-bottom: 20px;
+}
+.review-tab {
+  flex: 1;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+}
+.review-tab.active {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-med);
+}
+
+.review-biz-block {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  margin-bottom: 14px;
+}
+.review-biz-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.monthly-goal-row {
+  background: var(--bg-raised);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  margin-bottom: 6px;
+}
+.monthly-goal-text {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.monthly-goal-text.done {
+  color: var(--text-secondary);
+  text-decoration: line-through;
+}
+.goal-done-pill {
+  background: var(--success-bg);
+  color: var(--success);
+}
+.goal-miss-pill {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.review-saved {
+  text-align: center;
+  padding: 48px 24px;
+}
+.review-saved-icon {
+  margin: 0 auto 16px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.review-saved-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.review-saved-sub {
+  font-size: 14px;
+  color: var(--text-secondary);
+}

@@ -1,0 +1,151 @@
+.pipeline-body {
+  padding: 16px 16px 0;
+}
+
+.kanban-scroll {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.kcol {
+  min-width: 150px;
+  max-width: 150px;
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+.kcol-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+.kcol-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.kcol-count {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  background: var(--bg-raised);
+  border-radius: 20px;
+  padding: 1px 7px;
+}
+
+.kcol-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 60px;
+}
+
+.kcol-empty {
+  font-size: 12px;
+  color: var(--text-tertiary);
+  text-align: center;
+  padding: 20px 0;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+}
+
+.kcard {
+  padding: 12px;
+  cursor: default;
+  position: relative;
+}
+.kcard-top {
+  cursor: pointer;
+  margin-bottom: 6px;
+}
+.kcard-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+  display: block;
+  font-family: var(--font-display);
+}
+.kcard-metric {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kcard-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.kcard-move-btn {
+  font-size: 11px;
+  color: var(--text-secondary);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-med);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  flex: 1;
+  transition: all 0.15s;
+}
+.kcard-move-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+.kcard-kill-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-bg);
+  color: var(--danger);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(226,75,74,0.15);
+  transition: all 0.15s;
+}
+.kcard-kill-btn:hover {
+  background: rgba(226,75,74,0.25);
+}
+
+.stage-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--bg-raised);
+  border: 1px solid var(--border-med);
+  border-radius: var(--radius-md);
+  z-index: 20;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+}
+.stage-menu-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  transition: background 0.1s;
+  border-bottom: 1px solid var(--border);
+}
+.stage-menu-item:last-child { border-bottom: none; }
+.stage-menu-item:hover { background: var(--bg-hover); }
+
+.pipeline-section {
+  padding-bottom: 8px;
+}
+.killed-row {
+  margin-bottom: 8px;
+  opacity: 0.6;
+}
