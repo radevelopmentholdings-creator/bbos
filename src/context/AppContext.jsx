@@ -1,7 +1,13 @@
 import React, { createContext, useContext, useReducer, useEffect } from 'react'
-import { v4 as uuid } from './utils/uuid.js'
 
 const AppContext = createContext(null)
+
+function uuid() {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+    const r = (Math.random() * 16) | 0
+    return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16)
+  })
+}
 
 const STAGES = ['Idea', 'Validation', 'Build', 'Launch', 'Growth', 'Scale/Exit']
 
@@ -17,7 +23,6 @@ function reducer(state, action) {
     case 'LOAD':
       return { ...state, ...action.payload }
 
-    // --- BUSINESS ---
     case 'ADD_BUSINESS': {
       const biz = {
         id: uuid(),
@@ -65,7 +70,6 @@ function reducer(state, action) {
       }
     }
 
-    // --- GOALS ---
     case 'ADD_GOAL': {
       return {
         ...state,
@@ -103,7 +107,6 @@ function reducer(state, action) {
       }
     }
 
-    // --- TASKS ---
     case 'ADD_TASK': {
       return {
         ...state,
@@ -143,7 +146,6 @@ function reducer(state, action) {
       }
     }
 
-    // --- EVENTS ---
     case 'ADD_EVENT': {
       const ev = {
         id: uuid(),
@@ -159,7 +161,6 @@ function reducer(state, action) {
       return { ...state, events: state.events.filter(e => e.id !== action.id) }
     }
 
-    // --- REVIEWS ---
     case 'ADD_REVIEW': {
       const rev = {
         id: uuid(),
